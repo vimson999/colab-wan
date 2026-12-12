@@ -58,4 +58,4 @@ Colab /content           当前会话的权重副本和生成工作目录
 - **对比完成：**同素材质量评审、耗时与 CU 记录齐全，再确定日常主力。
 - **日常使用就绪：**从新本机克隆代码并恢复 Drive 素材，连续任务可复用模型加载，结果和成本可归档。
 
-当前仅完成三个 Notebook 和静态检查。尚未创建 GitHub 远端，也未完成 Drive/Colab 的真实下载与推理验证。
+当前已完成三个 Notebook、静态检查，并推送到 [GitHub 仓库](https://github.com/vimson999/colab-wan)。尚未完成 Drive/Colab 的真实下载与推理验证。
