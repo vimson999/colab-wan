@@ -1,25 +1,21 @@
-# Wan 2.2 图生视频 Colab 基线
+# 开源图生视频：Colab 云边协同测试
 
-首轮目标：在 **L4（24 GB 显存）** 上，用官方 `Wan2.2-TI2V-5B` 从一张图片生成视频，并将输入、权重和结果保存在 Google Drive。GitHub 仅同步 Notebook、说明和后续测试记录。
+本项目比较 **Wan 2.2 TI2V-5B、LTX-2.5、MiniMax H3** 的图生视频能力。先验证技术通路，再比较质量、耗时和 Colab CU，最后决定日常使用方案。
 
-## 运行
+- [项目背景、四端分工与阶段门槛](PROJECT.md)
+- [模型选型、硬件条件与测试顺序](SELECTION.md)
+- [换机器恢复步骤](docs/NEW_MACHINE.md)
 
-1. 在 Colab 中打开 [`notebooks/wan22_ti2v5b_colab.ipynb`](notebooks/wan22_ti2v5b_colab.ipynb)，将运行时设为 **GPU / L4**，并选择可用的高内存配置。
-2. 默认使用官方示例图，首次运行会自动保存到 Drive 的 `MyDrive/colab_wan/inputs/wan_official_example.JPG`。要换自己的图片，将其放在同一目录并修改 Notebook 的 `image_name`。输出会跟随输入图比例。
-3. 按顺序运行各单元。第一次会下载约 **34.2 GB** 官方权重到 Drive，可能耗时较长。Notebook 会核对 GPU、可用内存和本地磁盘。
-4. 结果保存在 `MyDrive/colab_wan/outputs/<运行编号>/`，包括 `video.mp4`、`run.json` 和 `generate.log`。权重复制到 Colab 本地磁盘后才开始推理。
+## 三个测试入口
 
-默认运行 33 帧、50 步，用于验证完整链路；确认可用后把 `frame_num` 改为官方默认的 121 帧。TI2V-5B 官方支持的尺寸档位为 `1280*704` 和 `704*1280`；Notebook 通过输入图比例决定实际画面宽高。
+| 模型 | Notebook | 建议运行时 | 状态 |
+| --- | --- | --- | --- |
+| Wan 2.2 TI2V-5B | [图生视频基线](notebooks/wan22_ti2v5b_colab.ipynb) | L4 24GB，高内存 | 静态检查通过；待 Colab 实测 |
+| LTX-2.5 蒸馏版 | [图生音画测试](notebooks/ltx25_i2v_colab.ipynb) | A100 40/80GB，高内存 | 静态检查通过；待 Colab 实测 |
+| MiniMax H3 FL2VA | [首帧图生音画测试](notebooks/minimax_h3_i2v_colab.ipynb) | ≥24GB 显存、≥80GiB 系统内存 | 静态检查通过；资源门槛高，待实测 |
 
-## 边界
+按 **Wan → LTX-2.5 → H3** 运行。默认使用 [Wan 官方示例图](https://github.com/Wan-Video/Wan2.2/blob/main/examples/i2v_input.JPG)，首次运行自动保存到 Drive 的 `MyDrive/colab_wan/inputs/wan_official_example.JPG`。换自己的图片时，将文件放进同目录，并修改 Notebook 的 `image_name`。逐单元运行；资源检查通过后才下载权重。
 
-- 官方单卡配置要求至少 24 GB 显存。T4 的 16 GB 不属于本基线。
-- Colab 的 GPU、系统内存和本地磁盘不保证固定；Notebook 会在下载、推理前检查。实际生成速度与 CU 消耗需要以运行记录为准。
-- Drive 适合持久保存，不适合作为推理时逐层读取权重的工作盘。初次运行需足够的 Drive 空间，且 Colab 本地盘要能容纳一份权重。
-- 本仓库没有模型权重、输入素材或输出视频；这些均保存在个人 Drive 中。
+Google Drive 存输入、权重、输出和原始日志；GitHub 存代码、说明、配置与脱敏测试结论。输出在 `MyDrive/colab_wan/outputs/`，每次运行都有独立目录和 `run.json`。权重和视频不提交 Git。模型权重首次下载可能很大，尤其 H3；先看 [SELECTION.md](SELECTION.md) 的预检条件。
 
-## 来源
-
-- [Wan2.2 官方代码与单卡命令](https://github.com/Wan-Video/Wan2.2)
-- [TI2V-5B 官方权重](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B)
-- [Colab 资源说明](https://research.google.com/colaboratory/faq.html)
+目前本地 Git 仓库尚未连接 GitHub 远端。三个 Notebook 未在 Colab 上完成端到端 GPU 运行；Notebook 的存在不代表对应 GPU 配置已经验证成功。
