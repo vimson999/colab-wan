@@ -5,6 +5,7 @@
 - [项目背景、四端分工与阶段门槛](PROJECT.md)
 - [模型选型、硬件条件与测试顺序](SELECTION.md)
 - [换机器恢复步骤](docs/NEW_MACHINE.md)
+- [用户竖屏素材测试计划](docs/MATERIAL_TEST.md)
 
 ## 三个测试入口
 
