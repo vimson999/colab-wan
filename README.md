@@ -11,7 +11,7 @@
 
 | 模型 | Notebook | 建议运行时 | 状态 |
 | --- | --- | --- | --- |
-| Wan 2.2 TI2V-5B | [Notebook](notebooks/wan22_ti2v5b_colab.ipynb) · [在 Colab 打开](https://colab.research.google.com/github/vimson999/colab-wan/blob/main/notebooks/wan22_ti2v5b_colab.ipynb) | L4 24GB，高内存 | L4 实测 17 帧成功；33 帧 VAE 解码显存溢出，见[记录](docs/MATERIAL_TEST.md) |
+| Wan 2.2 TI2V-5B | [Notebook](notebooks/wan22_ti2v5b_colab.ipynb) · [在 Colab 打开](https://colab.research.google.com/github/vimson999/colab-wan/blob/main/notebooks/wan22_ti2v5b_colab.ipynb) | L4 24GB，高内存 | L4 实测 121 帧、5.04 秒成功；分块 CPU 解码，见[记录](docs/MATERIAL_TEST.md) |
 | LTX-2.5 蒸馏版 | [Notebook](notebooks/ltx25_i2v_colab.ipynb) · [在 Colab 打开](https://colab.research.google.com/github/vimson999/colab-wan/blob/main/notebooks/ltx25_i2v_colab.ipynb) | A100 40/80GB，高内存 | A100 资源通过；官方权重未登录返回 HTTP 401，待接受 HF 条款 |
 | MiniMax H3 FL2VA | [Notebook](notebooks/minimax_h3_i2v_colab.ipynb) · [在 Colab 打开](https://colab.research.google.com/github/vimson999/colab-wan/blob/main/notebooks/minimax_h3_i2v_colab.ipynb) | >83 GiB 系统内存；Notebook 暂按 ≥100 GiB 预检 | 官方 INT8 加载在 83.47 GiB RAM 的 A100 上被系统 OOM 终止 |
 
@@ -19,4 +19,4 @@
 
 Google Drive 存输入、权重、输出和原始日志；GitHub 存代码、说明、配置与脱敏测试结论。输出在 `MyDrive/colab_wan/outputs/`，每次运行都有独立目录和 `run.json`。权重和视频不提交 Git。模型权重首次下载可能很大，尤其 H3；先看 [SELECTION.md](SELECTION.md) 的预检条件。
 
-代码已同步到 [vimson999/colab-wan](https://github.com/vimson999/colab-wan)。Wan 的独立 Colab CLI 试跑已生成并验证一条短视频；LTX 遇到权重访问门槛，H3 遇到真实内存上限，详见[测试记录](docs/MATERIAL_TEST.md)。完整 Notebook 中的 Drive 挂载与权重持久化流程仍待实测；Notebook 的存在不代表对应 GPU 配置已经验证成功。
+代码已同步到 [vimson999/colab-wan](https://github.com/vimson999/colab-wan)。Wan 的独立 Colab CLI 试跑已生成并验证一条约 5 秒视频；LTX 遇到权重访问门槛，H3 遇到真实内存上限，详见[测试记录](docs/MATERIAL_TEST.md)。完整 Notebook 中的 Drive 挂载与权重持久化流程仍待实测；Notebook 的存在不代表对应 GPU 配置已经验证成功。

@@ -58,4 +58,4 @@ Colab /content           当前会话的权重副本和生成工作目录
 - **对比完成：**同素材质量评审、耗时与 CU 记录齐全，再确定日常主力。
 - **日常使用就绪：**从新本机克隆代码并恢复 Drive 素材，连续任务可复用模型加载，结果和成本可归档。
 
-当前已完成三个 Notebook、静态检查，并推送到 [GitHub 仓库](https://github.com/vimson999/colab-wan)。2026-12-12 在 Colab L4 上以私有竖屏素材生成了 Wan 17 帧视频，本机完成解码验证；33 帧版本在 VAE 解码时显存溢出。A100 上的 LTX 官方权重返回 HTTP 401，需先获得 Hugging Face 访问权；H3 官方 INT8 装载在 83.47 GiB 系统内存上被内核 OOM 终止。详见[素材测试记录](docs/MATERIAL_TEST.md)。Drive 持久化流程及 LTX/H3 的真实出片仍待验证。
+当前已完成三个 Notebook、静态检查，并推送到 [GitHub 仓库](https://github.com/vimson999/colab-wan)。2026-12-13 在 Colab L4 上以私有竖屏素材生成了 Wan **121 帧、5.04 秒**视频，本机完成全片解码验证；长片使用分块 CPU VAE 解码。A100 上的 LTX 官方权重返回 HTTP 401，需先获得 Hugging Face 访问权；H3 官方 INT8 装载在 83.47 GiB 系统内存上被内核 OOM 终止。详见[素材测试记录](docs/MATERIAL_TEST.md)。Drive 持久化流程及 LTX/H3 的真实出片仍待验证。
